@@ -1,31 +1,56 @@
----
 name: Engine request
-about: Request a new engine in Searx
-title: ''
-labels: enhancement, engine request
-assignees: ''
+description: Request a new engine in SearXNG
+labels: ["engine request"]
+type: feature
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Working URL to the engine
+      description: Please check if the engine is responding correctly before submitting.
+      placeholder: https://example.com/search?q=foobar
+    validations:
+      required: true
 
----
-<!-- PLEASE FILL THESE FIELDS, IT REALLY HELPS THE MAINTAINERS OF SEARX -->
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you want to add this engine?
+      description: What's special about this engine?
+    validations:
+      required: true
 
-**Working URL to the engine**
-<!-- Please check if the engine is responding correctly before submitting it. -->
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Where should this new engine fit in SearXNG?
+      options:
+        - general
+        - files
+        - images
+        - it
+        - map
+        - music
+        - news
+        - science
+        - social media
+        - videos
+    validations:
+      required: true
 
-**Why do you want to add this engine?**
-<!-- What's special about this engine? Is it open source or libre? -->
+  - type: textarea
+    id: fetch
+    attributes:
+      label: How can SearXNG fetch results?
+      description: API URL, example code, etc... anything that you think could be useful. Leave blank if you don't know.
 
-**Features of this engine**
-<!-- Features of this engine: Doesn't track its users, fast, easy to integrate, ... -->
-
-**How can Searx fetch the information from this engine?**
-<!-- List API URL, example code (using the correct markdown) and more
-that could be useful for the developers in order to implement this engine.
-If you don't know what to write, let this part blank.>
-
-**Applicable category of this engine**
-<!-- Where should this new engine fit in Searx? Current categories in Searx:
-general, files, images, it, map, music, news, science, social media and videos.
-You can add multiple categories at the same time. -->
-
-**Additional context**
-<!-- Add any other context about this engine here. -->
+  - type: checkboxes
+    id: ai-policy
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: >
+            I read the [AI Policy](https://github.com/searxng/searxng/blob/master/AI_POLICY.rst)
+            and hereby confirm that this issue conforms with the policy.
+          required: true
